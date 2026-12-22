@@ -1,0 +1,564 @@
+parameter (or (or (or (unit %accept_administrator) (pair %balance_of (list %requests (pair (address %owner) (nat %token_id))) (contract %callback (list (pair (pair %request (address %owner) (nat %token_id)) (nat %balance)))))) (or (pair %issue_certificate (address %recipient) (pair (string %concept_id) (map %token_info string bytes))) (address %propose_administrator))) (or (or (pair %revoke_certificate (nat %token_id) (string %reason)) (pair %set_metadata (string %k) (bytes %v))) (or (bool %set_paused) (or (list %transfer (pair (address %from_) (list %txs (pair (address %to_) (pair (nat %token_id) (nat %amount)))))) (list %update_operators (or (pair %add_operator (address %owner) (pair (address %operator) (nat %token_id))) (pair %remove_operator (address %owner) (pair (address %operator) (nat %token_id)))))))));
+storage   (pair (address %administrator) (pair (big_map %certificates nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason))))) (pair (big_map %ledger nat address) (pair (big_map %metadata string bytes) (pair (nat %next_token_id) (pair (bool %paused) (pair (option %pending_administrator address) (big_map %token_metadata nat (pair (nat %token_id) (map %token_info string bytes))))))))));
+code
+  {
+    UNPAIR;     # @parameter : @storage
+    IF_LEFT
+      {
+        IF_LEFT
+          {
+            IF_LEFT
+              {
+                DROP;       # @storage
+                # == accept_administrator ==
+                # assert sp.amount == sp.mutez(0), "OSFD_NO_XTZ_ACCEPTED" # @storage
+                PUSH mutez 0; # mutez : @storage
+                AMOUNT;     # @amount : mutez : @storage
+                COMPARE;    # int : @storage
+                EQ;         # bool : @storage
+                IF
+                  {}
+                  {
+                    PUSH string "OSFD_NO_XTZ_ACCEPTED"; # string : @storage
+                    FAILWITH;   # FAILED
+                  }; # @storage
+                # match self.data.pending_administrator: # @storage
+                DUP;        # @storage : @storage
+                GET 13;     # option address : @storage
+                IF_NONE
+                  {
+                    PUSH string "OSFD_NO_PENDING_ADMIN"; # string : @storage
+                    FAILWITH;   # FAILED
+                  }
+                  {
+                    # assert sp.sender == pending, "OSFD_NOT_PENDING_ADMIN" # @some : @storage
+                    DUP;        # @some : @some : @storage
+                    SENDER;     # @sender : @some : @some : @storage
+                    COMPARE;    # int : @some : @storage
+                    EQ;         # bool : @some : @storage
+                    IF
+                      {}
+                      {
+                        PUSH string "OSFD_NOT_PENDING_ADMIN"; # string : @some : @storage
+                        FAILWITH;   # FAILED
+                      }; # @some : @storage
+                    # self.data.administrator = pending # @some : @storage
+                    UPDATE 1;   # @storage
+                    # self.data.pending_administrator = None # @storage
+                    NONE address; # option address : @storage
+                    UPDATE 13;  # @storage
+                  }; # @storage
+                NIL operation; # list operation : @storage
+              }
+              {
+                # == balance_of ==
+                # responses = [] # @parameter%balance_of : @storage
+                NIL (pair (pair address nat) nat); # list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                # for req in params.requests: # list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                DUP 2;      # @parameter%balance_of : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                CAR;        # list (pair (address %owner) (nat %token_id)) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                ITER
+                  {
+                    # assert req.token_id < self.data.next_token_id, "FA2_TOKEN_UNDEFINED" # pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                    DUP 4;      # @storage : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                    GET 9;      # nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                    DUP 2;      # pair (address %owner) (nat %token_id) : nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                    CDR;        # nat : nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                    COMPARE;    # int : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                    LT;         # bool : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                    IF
+                      {}
+                      {
+                        PUSH string "FA2_TOKEN_UNDEFINED"; # string : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                        FAILWITH;   # FAILED
+                      }; # pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                    # bal = sp.nat(0) # pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                    PUSH nat 0; # nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                    # if req.token_id in self.data.ledger: # nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                    DUP 5;      # @storage : nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                    GET 5;      # big_map nat address : nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                    DUP 3;      # pair (address %owner) (nat %token_id) : big_map nat address : nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                    CDR;        # nat : big_map nat address : nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                    MEM;        # bool : nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                    IF
+                      {
+                        # if self.data.ledger[req.token_id] == req.owner: # nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                        DUP 2;      # pair (address %owner) (nat %token_id) : nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                        CAR;        # address : nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                        DUP 6;      # @storage : address : nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                        GET 5;      # big_map nat address : address : nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                        DUP 4;      # pair (address %owner) (nat %token_id) : big_map nat address : address : nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                        CDR;        # nat : big_map nat address : address : nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                        GET;        # option address : address : nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                        IF_NONE
+                          {
+                            PUSH int 125; # int : address : nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                            FAILWITH;   # FAILED
+                          }
+                          {}; # @some : address : nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                        COMPARE;    # int : nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                        EQ;         # bool : nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                        IF
+                          {
+                            DROP;       # pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                            # bal = sp.nat(1) # pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                            PUSH nat 1; # nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                          }
+                          {}; # nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                      }
+                      {}; # nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                    # responses.push(sp.record(request=req, balance=bal)) # nat : pair (address %owner) (nat %token_id) : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                    DIG 2;      # list (pair (pair address nat) nat) : nat : pair (address %owner) (nat %token_id) : @parameter%balance_of : @storage
+                    SWAP;       # nat : list (pair (pair address nat) nat) : pair (address %owner) (nat %token_id) : @parameter%balance_of : @storage
+                    DIG 2;      # pair (address %owner) (nat %token_id) : nat : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                    PAIR;       # pair (pair (address %owner) (nat %token_id)) nat : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                    CONS;       # list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                  }; # list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                # sp.transfer(reversed(responses), sp.mutez(0), params.callback) # list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                NIL operation; # list operation : list (pair (pair address nat) nat) : @parameter%balance_of : @storage
+                DIG 2;      # @parameter%balance_of : list operation : list (pair (pair address nat) nat) : @storage
+                CDR;        # contract (list (pair (pair %request (address %owner) (nat %token_id)) (nat %balance))) : list operation : list (pair (pair address nat) nat) : @storage
+                PUSH mutez 0; # mutez : contract (list (pair (pair %request (address %owner) (nat %token_id)) (nat %balance))) : list operation : list (pair (pair address nat) nat) : @storage
+                DIG 3;      # list (pair (pair address nat) nat) : mutez : contract (list (pair (pair %request (address %owner) (nat %token_id)) (nat %balance))) : list operation : @storage
+                NIL (pair (pair address nat) nat); # list (pair (pair address nat) nat) : list (pair (pair address nat) nat) : mutez : contract (list (pair (pair %request (address %owner) (nat %token_id)) (nat %balance))) : list operation : @storage
+                SWAP;       # list (pair (pair address nat) nat) : list (pair (pair address nat) nat) : mutez : contract (list (pair (pair %request (address %owner) (nat %token_id)) (nat %balance))) : list operation : @storage
+                ITER
+                  {
+                    CONS;       # list (pair (pair address nat) nat) : mutez : contract (list (pair (pair %request (address %owner) (nat %token_id)) (nat %balance))) : list operation : @storage
+                  }; # list (pair (pair address nat) nat) : mutez : contract (list (pair (pair %request (address %owner) (nat %token_id)) (nat %balance))) : list operation : @storage
+                TRANSFER_TOKENS; # operation : list operation : @storage
+                CONS;       # list operation : @storage
+              }; # list operation : @storage
+          }
+          {
+            IF_LEFT
+              {
+                # == issue_certificate ==
+                # assert sp.amount == sp.mutez(0), "OSFD_NO_XTZ_ACCEPTED" # @parameter%issue_certificate : @storage
+                PUSH mutez 0; # mutez : @parameter%issue_certificate : @storage
+                AMOUNT;     # @amount : mutez : @parameter%issue_certificate : @storage
+                COMPARE;    # int : @parameter%issue_certificate : @storage
+                EQ;         # bool : @parameter%issue_certificate : @storage
+                IF
+                  {}
+                  {
+                    PUSH string "OSFD_NO_XTZ_ACCEPTED"; # string : @parameter%issue_certificate : @storage
+                    FAILWITH;   # FAILED
+                  }; # @parameter%issue_certificate : @storage
+                # assert sp.sender == self.data.administrator, "FA2_NOT_ADMIN" # @parameter%issue_certificate : @storage
+                DUP 2;      # @storage : @parameter%issue_certificate : @storage
+                CAR;        # address : @parameter%issue_certificate : @storage
+                SENDER;     # @sender : address : @parameter%issue_certificate : @storage
+                COMPARE;    # int : @parameter%issue_certificate : @storage
+                EQ;         # bool : @parameter%issue_certificate : @storage
+                IF
+                  {}
+                  {
+                    PUSH string "FA2_NOT_ADMIN"; # string : @parameter%issue_certificate : @storage
+                    FAILWITH;   # FAILED
+                  }; # @parameter%issue_certificate : @storage
+                # assert not self.data.paused, "OSFD_CONTRACT_PAUSED" # @parameter%issue_certificate : @storage
+                DUP 2;      # @storage : @parameter%issue_certificate : @storage
+                GET 11;     # bool : @parameter%issue_certificate : @storage
+                IF
+                  {
+                    PUSH string "OSFD_CONTRACT_PAUSED"; # string : @parameter%issue_certificate : @storage
+                    FAILWITH;   # FAILED
+                  }
+                  {}; # @parameter%issue_certificate : @storage
+                # token_id = self.data.next_token_id # @parameter%issue_certificate : @storage
+                DUP 2;      # @storage : @parameter%issue_certificate : @storage
+                GET 9;      # nat : @parameter%issue_certificate : @storage
+                # self.data.token_metadata[token_id] = sp.record( # nat : @parameter%issue_certificate : @storage
+                DIG 2;      # @storage : nat : @parameter%issue_certificate
+                DUP;        # @storage : @storage : nat : @parameter%issue_certificate
+                GET 14;     # big_map nat (pair (nat %token_id) (map %token_info string bytes)) : @storage : nat : @parameter%issue_certificate
+                DUP 4;      # @parameter%issue_certificate : big_map nat (pair (nat %token_id) (map %token_info string bytes)) : @storage : nat : @parameter%issue_certificate
+                GET 4;      # map string bytes : big_map nat (pair (nat %token_id) (map %token_info string bytes)) : @storage : nat : @parameter%issue_certificate
+                DUP 4;      # nat : map string bytes : big_map nat (pair (nat %token_id) (map %token_info string bytes)) : @storage : nat : @parameter%issue_certificate
+                PAIR;       # pair nat (map string bytes) : big_map nat (pair (nat %token_id) (map %token_info string bytes)) : @storage : nat : @parameter%issue_certificate
+                SOME;       # option (pair nat (map string bytes)) : big_map nat (pair (nat %token_id) (map %token_info string bytes)) : @storage : nat : @parameter%issue_certificate
+                DUP 4;      # nat : option (pair nat (map string bytes)) : big_map nat (pair (nat %token_id) (map %token_info string bytes)) : @storage : nat : @parameter%issue_certificate
+                UPDATE;     # big_map nat (pair nat (map string bytes)) : @storage : nat : @parameter%issue_certificate
+                UPDATE 14;  # @storage : nat : @parameter%issue_certificate
+                # self.data.ledger[token_id] = params.recipient # @storage : nat : @parameter%issue_certificate
+                DUP;        # @storage : @storage : nat : @parameter%issue_certificate
+                GET 5;      # big_map nat address : @storage : nat : @parameter%issue_certificate
+                DUP 4;      # @parameter%issue_certificate : big_map nat address : @storage : nat : @parameter%issue_certificate
+                CAR;        # address : big_map nat address : @storage : nat : @parameter%issue_certificate
+                SOME;       # option address : big_map nat address : @storage : nat : @parameter%issue_certificate
+                DUP 4;      # nat : option address : big_map nat address : @storage : nat : @parameter%issue_certificate
+                UPDATE;     # big_map nat address : @storage : nat : @parameter%issue_certificate
+                UPDATE 5;   # @storage : nat : @parameter%issue_certificate
+                # self.data.certificates[token_id] = sp.record( # @storage : nat : @parameter%issue_certificate
+                DUP;        # @storage : @storage : nat : @parameter%issue_certificate
+                GET 3;      # big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @storage : nat : @parameter%issue_certificate
+                PUSH string ""; # string : big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @storage : nat : @parameter%issue_certificate
+                PUSH bool False; # bool : string : big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @storage : nat : @parameter%issue_certificate
+                NOW;        # @now : bool : string : big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @storage : nat : @parameter%issue_certificate
+                DUP 7;      # @parameter%issue_certificate : @now : bool : string : big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @storage : nat : @parameter%issue_certificate
+                GET 3;      # string : @now : bool : string : big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @storage : nat : @parameter%issue_certificate
+                PAIR 4;     # pair string (pair @now (pair bool string)) : big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @storage : nat : @parameter%issue_certificate
+                SOME;       # option (pair string (pair @now (pair bool string))) : big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @storage : nat : @parameter%issue_certificate
+                DUP 4;      # nat : option (pair string (pair @now (pair bool string))) : big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @storage : nat : @parameter%issue_certificate
+                UPDATE;     # big_map nat (pair string (pair timestamp (pair bool string))) : @storage : nat : @parameter%issue_certificate
+                UPDATE 3;   # @storage : nat : @parameter%issue_certificate
+                # self.data.next_token_id += 1 # @storage : nat : @parameter%issue_certificate
+                DUP;        # @storage : @storage : nat : @parameter%issue_certificate
+                GET 9;      # nat : @storage : nat : @parameter%issue_certificate
+                PUSH nat 1; # nat : nat : @storage : nat : @parameter%issue_certificate
+                ADD;        # nat : @storage : nat : @parameter%issue_certificate
+                UPDATE 9;   # @storage : nat : @parameter%issue_certificate
+                DUG 2;      # nat : @parameter%issue_certificate : @storage
+                # sp.emit( # nat : @parameter%issue_certificate : @storage
+                NIL operation; # list operation : nat : @parameter%issue_certificate : @storage
+                SWAP;       # nat : list operation : @parameter%issue_certificate : @storage
+                DIG 2;      # @parameter%issue_certificate : nat : list operation : @storage
+                DUP;        # @parameter%issue_certificate : @parameter%issue_certificate : nat : list operation : @storage
+                CAR;        # address : @parameter%issue_certificate : nat : list operation : @storage
+                SWAP;       # @parameter%issue_certificate : address : nat : list operation : @storage
+                GET 3;      # string : address : nat : list operation : @storage
+                PAIR 3;     # pair string (pair address nat) : list operation : @storage
+                EMIT %certificate_issued (pair (string %concept_id) (pair (address %recipient) (nat %token_id))); # operation : list operation : @storage
+                CONS;       # list operation : @storage
+              }
+              {
+                # == propose_administrator ==
+                # assert sp.amount == sp.mutez(0), "OSFD_NO_XTZ_ACCEPTED" # @parameter%propose_administrator : @storage
+                PUSH mutez 0; # mutez : @parameter%propose_administrator : @storage
+                AMOUNT;     # @amount : mutez : @parameter%propose_administrator : @storage
+                COMPARE;    # int : @parameter%propose_administrator : @storage
+                EQ;         # bool : @parameter%propose_administrator : @storage
+                IF
+                  {}
+                  {
+                    PUSH string "OSFD_NO_XTZ_ACCEPTED"; # string : @parameter%propose_administrator : @storage
+                    FAILWITH;   # FAILED
+                  }; # @parameter%propose_administrator : @storage
+                # assert sp.sender == self.data.administrator, "FA2_NOT_ADMIN" # @parameter%propose_administrator : @storage
+                DUP 2;      # @storage : @parameter%propose_administrator : @storage
+                CAR;        # address : @parameter%propose_administrator : @storage
+                SENDER;     # @sender : address : @parameter%propose_administrator : @storage
+                COMPARE;    # int : @parameter%propose_administrator : @storage
+                EQ;         # bool : @parameter%propose_administrator : @storage
+                IF
+                  {}
+                  {
+                    PUSH string "FA2_NOT_ADMIN"; # string : @parameter%propose_administrator : @storage
+                    FAILWITH;   # FAILED
+                  }; # @parameter%propose_administrator : @storage
+                # self.data.pending_administrator = sp.Some(new_admin) # @parameter%propose_administrator : @storage
+                SOME;       # option address : @storage
+                UPDATE 13;  # @storage
+                NIL operation; # list operation : @storage
+              }; # list operation : @storage
+          }; # list operation : @storage
+      }
+      {
+        IF_LEFT
+          {
+            IF_LEFT
+              {
+                # == revoke_certificate ==
+                # assert sp.amount == sp.mutez(0), "OSFD_NO_XTZ_ACCEPTED" # @parameter%revoke_certificate : @storage
+                PUSH mutez 0; # mutez : @parameter%revoke_certificate : @storage
+                AMOUNT;     # @amount : mutez : @parameter%revoke_certificate : @storage
+                COMPARE;    # int : @parameter%revoke_certificate : @storage
+                EQ;         # bool : @parameter%revoke_certificate : @storage
+                IF
+                  {}
+                  {
+                    PUSH string "OSFD_NO_XTZ_ACCEPTED"; # string : @parameter%revoke_certificate : @storage
+                    FAILWITH;   # FAILED
+                  }; # @parameter%revoke_certificate : @storage
+                # assert sp.sender == self.data.administrator, "FA2_NOT_ADMIN" # @parameter%revoke_certificate : @storage
+                DUP 2;      # @storage : @parameter%revoke_certificate : @storage
+                CAR;        # address : @parameter%revoke_certificate : @storage
+                SENDER;     # @sender : address : @parameter%revoke_certificate : @storage
+                COMPARE;    # int : @parameter%revoke_certificate : @storage
+                EQ;         # bool : @parameter%revoke_certificate : @storage
+                IF
+                  {}
+                  {
+                    PUSH string "FA2_NOT_ADMIN"; # string : @parameter%revoke_certificate : @storage
+                    FAILWITH;   # FAILED
+                  }; # @parameter%revoke_certificate : @storage
+                # assert params.token_id in self.data.certificates, "FA2_TOKEN_UNDEFINED" # @parameter%revoke_certificate : @storage
+                DUP 2;      # @storage : @parameter%revoke_certificate : @storage
+                GET 3;      # big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @parameter%revoke_certificate : @storage
+                DUP 2;      # @parameter%revoke_certificate : big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @parameter%revoke_certificate : @storage
+                CAR;        # nat : big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @parameter%revoke_certificate : @storage
+                MEM;        # bool : @parameter%revoke_certificate : @storage
+                IF
+                  {}
+                  {
+                    PUSH string "FA2_TOKEN_UNDEFINED"; # string : @parameter%revoke_certificate : @storage
+                    FAILWITH;   # FAILED
+                  }; # @parameter%revoke_certificate : @storage
+                # cert = self.data.certificates[params.token_id] # @parameter%revoke_certificate : @storage
+                DUP 2;      # @storage : @parameter%revoke_certificate : @storage
+                GET 3;      # big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @parameter%revoke_certificate : @storage
+                DUP 2;      # @parameter%revoke_certificate : big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @parameter%revoke_certificate : @storage
+                CAR;        # nat : big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @parameter%revoke_certificate : @storage
+                GET;        # option (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @parameter%revoke_certificate : @storage
+                IF_NONE
+                  {
+                    PUSH int 170; # int : @parameter%revoke_certificate : @storage
+                    FAILWITH;   # FAILED
+                  }
+                  {}; # @some : @parameter%revoke_certificate : @storage
+                # cert.revoked = True # @some : @parameter%revoke_certificate : @storage
+                PUSH bool True; # bool : @some : @parameter%revoke_certificate : @storage
+                UPDATE 5;   # @some : @parameter%revoke_certificate : @storage
+                # cert.revoke_reason = params.reason # @some : @parameter%revoke_certificate : @storage
+                DUP 2;      # @parameter%revoke_certificate : @some : @parameter%revoke_certificate : @storage
+                CDR;        # string : @some : @parameter%revoke_certificate : @storage
+                UPDATE 6;   # @some : @parameter%revoke_certificate : @storage
+                # self.data.certificates[params.token_id] = cert # @some : @parameter%revoke_certificate : @storage
+                DIG 2;      # @storage : @some : @parameter%revoke_certificate
+                DUP;        # @storage : @storage : @some : @parameter%revoke_certificate
+                GET 3;      # big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @storage : @some : @parameter%revoke_certificate
+                DIG 2;      # @some : big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @storage : @parameter%revoke_certificate
+                SOME;       # option (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @storage : @parameter%revoke_certificate
+                DUP 4;      # @parameter%revoke_certificate : option (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @storage : @parameter%revoke_certificate
+                CAR;        # nat : option (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @storage : @parameter%revoke_certificate
+                UPDATE;     # big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @storage : @parameter%revoke_certificate
+                UPDATE 3;   # @storage : @parameter%revoke_certificate
+                SWAP;       # @parameter%revoke_certificate : @storage
+                # sp.emit( # @parameter%revoke_certificate : @storage
+                NIL operation; # list operation : @parameter%revoke_certificate : @storage
+                SWAP;       # @parameter%revoke_certificate : list operation : @storage
+                UNPAIR;     # nat : string : list operation : @storage
+                SWAP;       # string : nat : list operation : @storage
+                PAIR;       # pair string nat : list operation : @storage
+                EMIT %certificate_revoked (pair (string %reason) (nat %token_id)); # operation : list operation : @storage
+                CONS;       # list operation : @storage
+              }
+              {
+                # == set_metadata ==
+                # assert sp.amount == sp.mutez(0), "OSFD_NO_XTZ_ACCEPTED" # @parameter%set_metadata : @storage
+                PUSH mutez 0; # mutez : @parameter%set_metadata : @storage
+                AMOUNT;     # @amount : mutez : @parameter%set_metadata : @storage
+                COMPARE;    # int : @parameter%set_metadata : @storage
+                EQ;         # bool : @parameter%set_metadata : @storage
+                IF
+                  {}
+                  {
+                    PUSH string "OSFD_NO_XTZ_ACCEPTED"; # string : @parameter%set_metadata : @storage
+                    FAILWITH;   # FAILED
+                  }; # @parameter%set_metadata : @storage
+                # assert sp.sender == self.data.administrator, "FA2_NOT_ADMIN" # @parameter%set_metadata : @storage
+                DUP 2;      # @storage : @parameter%set_metadata : @storage
+                CAR;        # address : @parameter%set_metadata : @storage
+                SENDER;     # @sender : address : @parameter%set_metadata : @storage
+                COMPARE;    # int : @parameter%set_metadata : @storage
+                EQ;         # bool : @parameter%set_metadata : @storage
+                IF
+                  {}
+                  {
+                    PUSH string "FA2_NOT_ADMIN"; # string : @parameter%set_metadata : @storage
+                    FAILWITH;   # FAILED
+                  }; # @parameter%set_metadata : @storage
+                SWAP;       # @storage : @parameter%set_metadata
+                # self.data.metadata[k] = v # @storage : @parameter%set_metadata
+                DUP;        # @storage : @storage : @parameter%set_metadata
+                GET 7;      # big_map string bytes : @storage : @parameter%set_metadata
+                DUP 3;      # @parameter%set_metadata : big_map string bytes : @storage : @parameter%set_metadata
+                CDR;        # bytes : big_map string bytes : @storage : @parameter%set_metadata
+                SOME;       # option bytes : big_map string bytes : @storage : @parameter%set_metadata
+                DIG 3;      # @parameter%set_metadata : option bytes : big_map string bytes : @storage
+                CAR;        # string : option bytes : big_map string bytes : @storage
+                UPDATE;     # big_map string bytes : @storage
+                UPDATE 7;   # @storage
+                NIL operation; # list operation : @storage
+              }; # list operation : @storage
+          }
+          {
+            IF_LEFT
+              {
+                # == set_paused ==
+                # assert sp.amount == sp.mutez(0), "OSFD_NO_XTZ_ACCEPTED" # @parameter%set_paused : @storage
+                PUSH mutez 0; # mutez : @parameter%set_paused : @storage
+                AMOUNT;     # @amount : mutez : @parameter%set_paused : @storage
+                COMPARE;    # int : @parameter%set_paused : @storage
+                EQ;         # bool : @parameter%set_paused : @storage
+                IF
+                  {}
+                  {
+                    PUSH string "OSFD_NO_XTZ_ACCEPTED"; # string : @parameter%set_paused : @storage
+                    FAILWITH;   # FAILED
+                  }; # @parameter%set_paused : @storage
+                # assert sp.sender == self.data.administrator, "FA2_NOT_ADMIN" # @parameter%set_paused : @storage
+                DUP 2;      # @storage : @parameter%set_paused : @storage
+                CAR;        # address : @parameter%set_paused : @storage
+                SENDER;     # @sender : address : @parameter%set_paused : @storage
+                COMPARE;    # int : @parameter%set_paused : @storage
+                EQ;         # bool : @parameter%set_paused : @storage
+                IF
+                  {}
+                  {
+                    PUSH string "FA2_NOT_ADMIN"; # string : @parameter%set_paused : @storage
+                    FAILWITH;   # FAILED
+                  }; # @parameter%set_paused : @storage
+                # self.data.paused = paused # @parameter%set_paused : @storage
+                UPDATE 11;  # @storage
+              }
+              {
+                IF_LEFT
+                  {
+                    PUSH string "FA2_TX_DENIED"; # string : @parameter%transfer : @storage
+                    FAILWITH;   # FAILED
+                  }
+                  {
+                    PUSH string "FA2_OPERATORS_UNSUPPORTED"; # string : @parameter%update_operators : @storage
+                    FAILWITH;   # FAILED
+                  }; # FAILED
+              }; # @storage
+            NIL operation; # list operation : @storage
+          }; # list operation : @storage
+      }; # list operation : @storage
+    PAIR;       # pair (list operation) @storage
+  };
+view
+  "get_balance" (pair (address %owner) (nat %token_id)) nat
+  {
+    UNPAIR;     # @parameter : @storage
+    # assert params.token_id < self.data.next_token_id, "FA2_TOKEN_UNDEFINED" # @parameter : @storage
+    DUP 2;      # @storage : @parameter : @storage
+    GET 9;      # nat : @parameter : @storage
+    DUP 2;      # @parameter : nat : @parameter : @storage
+    CDR;        # nat : nat : @parameter : @storage
+    COMPARE;    # int : @parameter : @storage
+    LT;         # bool : @parameter : @storage
+    IF
+      {}
+      {
+        PUSH string "FA2_TOKEN_UNDEFINED"; # string : @parameter : @storage
+        FAILWITH;   # FAILED
+      }; # @parameter : @storage
+    # bal = sp.nat(0) # @parameter : @storage
+    PUSH nat 0; # nat : @parameter : @storage
+    # if params.token_id in self.data.ledger: # nat : @parameter : @storage
+    DUP 3;      # @storage : nat : @parameter : @storage
+    GET 5;      # big_map nat address : nat : @parameter : @storage
+    DUP 3;      # @parameter : big_map nat address : nat : @parameter : @storage
+    CDR;        # nat : big_map nat address : nat : @parameter : @storage
+    MEM;        # bool : nat : @parameter : @storage
+    IF
+      {
+        # if self.data.ledger[params.token_id] == params.owner: # nat : @parameter : @storage
+        DUP 2;      # @parameter : nat : @parameter : @storage
+        CAR;        # address : nat : @parameter : @storage
+        DIG 3;      # @storage : address : nat : @parameter
+        GET 5;      # big_map nat address : address : nat : @parameter
+        DIG 3;      # @parameter : big_map nat address : address : nat
+        CDR;        # nat : big_map nat address : address : nat
+        GET;        # option address : address : nat
+        IF_NONE
+          {
+            PUSH int 228; # int : address : nat
+            FAILWITH;   # FAILED
+          }
+          {}; # @some : address : nat
+        COMPARE;    # int : nat
+        EQ;         # bool : nat
+        IF
+          {
+            DROP;       # 
+            # bal = sp.nat(1) # 
+            PUSH nat 1; # nat
+          }
+          {}; # nat
+      }
+      {
+        SWAP;       # @parameter : nat : @storage
+        DROP;       # nat : @storage
+        SWAP;       # @storage : nat
+        DROP;       # nat
+      }; # nat
+    # return bal # nat
+  };
+view
+  "is_certificate_valid" nat bool
+  {
+    UNPAIR;     # @parameter : @storage
+    # if token_id in self.data.certificates: # @parameter : @storage
+    DUP 2;      # @storage : @parameter : @storage
+    GET 3;      # big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @parameter : @storage
+    DUP 2;      # @parameter : big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @parameter : @storage
+    MEM;        # bool : @parameter : @storage
+    IF
+      {
+        SWAP;       # @storage : @parameter
+        # return not self.data.certificates[token_id].revoked # @storage : @parameter
+        GET 3;      # big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @parameter
+        SWAP;       # @parameter : big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason))))
+        GET;        # option (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason))))
+        IF_NONE
+          {
+            PUSH int 237; # int
+            FAILWITH;   # FAILED
+          }
+          {}; # @some
+        GET 5;      # bool
+        NOT;        # bool
+      }
+      {
+        DROP 2;     # 
+        # return False # 
+        PUSH bool False; # bool
+      }; # bool
+  };
+view
+  "get_certificate_status" nat (pair (string %concept_id) (pair (address %holder) (pair (timestamp %issued_at) (pair (string %revoke_reason) (bool %revoked)))))
+  {
+    UNPAIR;     # @parameter : @storage
+    # assert token_id in self.data.certificates, "FA2_TOKEN_UNDEFINED" # @parameter : @storage
+    DUP 2;      # @storage : @parameter : @storage
+    GET 3;      # big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @parameter : @storage
+    DUP 2;      # @parameter : big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @parameter : @storage
+    MEM;        # bool : @parameter : @storage
+    IF
+      {}
+      {
+        PUSH string "FA2_TOKEN_UNDEFINED"; # string : @parameter : @storage
+        FAILWITH;   # FAILED
+      }; # @parameter : @storage
+    # cert = self.data.certificates[token_id] # @parameter : @storage
+    DUP 2;      # @storage : @parameter : @storage
+    GET 3;      # big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @parameter : @storage
+    DUP 2;      # @parameter : big_map nat (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @parameter : @storage
+    GET;        # option (pair (string %concept_id) (pair (timestamp %issued_at) (pair (bool %revoked) (string %revoke_reason)))) : @parameter : @storage
+    IF_NONE
+      {
+        PUSH int 246; # int : @parameter : @storage
+        FAILWITH;   # FAILED
+      }
+      {}; # @some : @parameter : @storage
+    # return sp.record( # @some : @parameter : @storage
+    DUP;        # @some : @some : @parameter : @storage
+    GET 5;      # bool : @some : @parameter : @storage
+    DUP 2;      # @some : bool : @some : @parameter : @storage
+    GET 6;      # string : bool : @some : @parameter : @storage
+    DUP 3;      # @some : string : bool : @some : @parameter : @storage
+    GET 3;      # timestamp : string : bool : @some : @parameter : @storage
+    DUP 6;      # @storage : timestamp : string : bool : @some : @parameter : @storage
+    GET 5;      # big_map nat address : timestamp : string : bool : @some : @parameter : @storage
+    DUP 6;      # @parameter : big_map nat address : timestamp : string : bool : @some : @parameter : @storage
+    GET;        # option address : timestamp : string : bool : @some : @parameter : @storage
+    IF_NONE
+      {
+        PUSH int 248; # int : timestamp : string : bool : @some : @parameter : @storage
+        FAILWITH;   # FAILED
+      }
+      {}; # @some : timestamp : string : bool : @some : @parameter : @storage
+    DUP 5;      # @some : @some : timestamp : string : bool : @some : @parameter : @storage
+    CAR;        # string : @some : timestamp : string : bool : @some : @parameter : @storage
+    PAIR 5;     # pair string (pair @some (pair timestamp (pair string bool))) : @some : @parameter : @storage
+    SWAP;       # @some : pair string (pair @some (pair timestamp (pair string bool))) : @parameter : @storage
+    DROP;       # pair string (pair @some (pair timestamp (pair string bool))) : @parameter : @storage
+    SWAP;       # @parameter : pair string (pair @some (pair timestamp (pair string bool))) : @storage
+    DROP;       # pair string (pair @some (pair timestamp (pair string bool))) : @storage
+    SWAP;       # @storage : pair string (pair @some (pair timestamp (pair string bool)))
+    DROP;       # pair string (pair @some (pair timestamp (pair string bool)))
+  };

@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSFD DAO Discovery Pilot — Bell Labs Utility &amp; Tezos Registry</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316181d'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23f6d58c' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%230f6e5c'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- 1969 Bell System Dual Utility Stripe (Process Blue + Ochre) -->
+  <div class="bell-stripe" aria-hidden="true"></div>
+
+  <!-- Persistent Scope & Epistemic Guardrail Banner -->
+  <div class="pilot-banner" role="region" aria-label="Pilot scope and fictional data notice">
+    <div class="pilot-banner-inner">
+      <span class="pilot-banner-tag">BSP-PILOT 001 • NON-FINANCIAL</span>
+      <p>
+        Discovery uses clearly fictional sample records; unknown missions, affiliations, people, and histories are marked as
+        <strong>open questions</strong>. Historical 1 ETH creative labels are omitted (0 XTZ). Tezos Mainnet / Shadownet origination (BSP 300) is strictly opt-in and signed by your own wallet.
+      </p>
+    </div>
+  </div>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#discover" class="brand" id="brand-home">
+        <span class="brand-mark" aria-hidden="true">OSFD</span>
+        <span>
+          <span class="brand-title">OSFD DAO Discovery Pilot</span>
+          <span class="brand-sub">Bell Labs Utility Spec • Five Concepts + Tezos FA2</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" role="tablist" aria-label="Pilot workspaces">
+        <button
+          type="button"
+          class="nav-tab"
+          role="tab"
+          id="tab-discover"
+          aria-controls="panel-discover"
+          aria-selected="true"
+          data-view="discover"
+        >
+          Discover Offerings <span class="nav-count" id="discover-count">5</span>
+        </button>
+        <button
+          type="button"
+          class="nav-tab"
+          role="tab"
+          id="tab-create"
+          aria-controls="panel-create"
+          aria-selected="false"
+          tabindex="-1"
+          data-view="create"
+        >
+          Create Offering Draft
+        </button>
+        <button
+          type="button"
+          class="nav-tab"
+          role="tab"
+          id="tab-certificate"
+          aria-controls="panel-certificate"
+          aria-selected="false"
+          tabindex="-1"
+          data-view="certificate"
+        >
+          Certificate Mock
+        </button>
+        <button
+          type="button"
+          class="nav-tab"
+          role="tab"
+          id="tab-tezos"
+          aria-controls="panel-tezos"
+          aria-selected="false"
+          tabindex="-1"
+          data-view="tezos"
+        >
+          Tezos Mainnet (BSP 300)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-content">
+    <div id="global-status" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <!-- =================================================================
+         VIEW 1: DISCOVER DAO OFFERINGS
+         ================================================================= -->
+    <section
+      id="panel-discover"
+      class="view-panel"
+      role="tabpanel"
+      aria-labelledby="tab-discover"
+    >
+      <div class="hero">
+        <div>
+          <p class="hero-eyebrow">BSP 000-001 • Discover DAO Offerings &amp; Tezos Registry</p>
+          <h1>Explore five OSFD pipeline concepts with Bell Labs clarity.</h1>
+          <p class="hero-lead">
+            Review visual identity cues, open stewardship questions, fictional sample records, and mock
+            proposal discussions off-chain—then originate and verify the non-transferable <strong>Tezos FA2 Certificate Registry (BSP 300)</strong> directly from your own wallet. <strong>Mayans</strong> and <strong>Cartography (Adventure Networks)</strong> are highlighted first.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-jump-view="tezos">
+              Open Tezos Mainnet Registry (BSP 300)
+            </button>
+            <button type="button" class="btn btn-secondary" data-jump-view="create">
+              Create Offering Draft
+            </button>
+            <button type="button" class="btn btn-ghost" data-jump-view="certificate">
+              Certificate Builder Mock
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-guardrails" aria-label="Pilot guardrails">
+          <h2>Review &amp; On-Chain Guardrails</h2>
+          <ul>
+            <li><strong>Questions, not facts:</strong> Unconfirmed missions, affiliations, people, and histories stay off-chain as open questions.</li>
+            <li><strong>Zero pricing / 0 XTZ:</strong> Historical “1 ETH” creative labels are omitted; the FA2 contract enforces <code>sp.amount == 0 mutez</code>.</li>
+            <li><strong>Self-custodied signing:</strong> Tezos Mainnet &amp; Shadownet operations are signed in your own wallet via Beacon—no private keys on any server.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="section-toolbar">
+        <div>
+          <h2 class="section-heading">Pipeline Offerings Directory</h2>
+          <p class="section-sub">Select any card to inspect open questions, fictional sample records, and mock proposal threads.</p>
+        </div>
+
+        <div class="filter-controls" role="group" aria-label="Filter offerings">
+          <label for="offering-search" class="sr-only">Search pipeline concepts</label>
+          <input
+            id="offering-search"
+            type="search"
+            class="search-input"
+            placeholder="Search concepts or questions…"
+            autocomplete="off"
+          />
+          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-pill" data-filter="featured" aria-pressed="false">Priority (Mayans &amp; Cartography)</button>
+          <button type="button" class="filter-pill" data-filter="pipeline" aria-pressed="false">Pipeline Concepts</button>
+        </div>
+      </div>
+
+      <div id="featured-section">
+        <div class="tier-label">Priority Spotlight — Mayans &amp; Cartography</div>
+        <div id="featured-grid" class="featured-grid"></div>
+      </div>
+
+      <div id="pipeline-section">
+        <div class="tier-label">Additional OSFD Pipeline Concepts</div>
+        <div id="pipeline-grid" class="pipeline-grid"></div>
+      </div>
+
+      <div id="local-drafts-section" hidden>
+        <div class="tier-label">Your Local Session Offering Drafts</div>
+        <div id="local-drafts-grid" class="pipeline-grid"></div>
+      </div>
+
+      <p id="empty-filter-msg" class="info-callout" hidden>
+        No concepts match your current search or filter. Try clearing the search box or switching back to “All”.
+      </p>
+    </section>
+
+    <!-- =================================================================
+         VIEW 2: GUIDED "CREATE A DAO OFFERING" DRAFT
+         ================================================================= -->
+    <section
+      id="panel-create"
+      class="view-panel"
+      role="tabpanel"
+      aria-labelledby="tab-create"
+      hidden
+    >
+      <div class="section-toolbar">
+        <div>
+          <h2 class="section-heading">Create a DAO Offering (Guided Draft)</h2>
+          <p class="section-sub">
+            Structure a new fictional or exploratory offering draft alongside “Discover DAO Offerings.” Local review only — no publishing, pricing, or on-chain actions.
+          </p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="wizard-reset-btn">Reset Draft</button>
+      </div>
+
+      <div class="wizard-layout">
+        <div class="panel-card">
+          <ol class="stepper" aria-label="Draft creation steps">
+            <li>
+              <button type="button" class="stepper-btn" data-step="1" aria-current="step">
+                <span class="stepper-num">Step 1 of 4</span>
+                <span class="stepper-title">Identity &amp; Visual</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="stepper-btn" data-step="2">
+                <span class="stepper-num">Step 2 of 4</span>
+                <span class="stepper-title">Open Questions</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="stepper-btn" data-step="3">
+                <span class="stepper-num">Step 3 of 4</span>
+                <span class="stepper-title">Sample Scope</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="stepper-btn" data-step="4">
+                <span class="stepper-num">Step 4 of 4</span>
+                <span class="stepper-title">Review &amp; Save</span>
+              </button>
+            </li>
+          </ol>
+
+          <form id="create-offering-form" novalidate>
+            <!-- Step 1 -->
+            <div class="wizard-step" data-step-panel="1">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="draft-name">Offering / Concept Name <span aria-hidden="true">*</span></label>
+                  <input id="draft-name" name="name" type="text" required placeholder="e.g., Civic Atlas Guild (Fictional Draft)" />
+                  <span class="field-hint">Use a clear draft title. Mark fictional samples explicitly.</span>
+                </div>
+
+                <div class="field">
+                  <label for="draft-subtitle">Visual Cue or Subtitle <span aria-hidden="true">*</span></label>
+                  <input id="draft-subtitle" name="subtitle" type="text" required placeholder="e.g., Wayfinding Compass • Exploration Draft" />
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="draft-emblem">Emblem Style</label>
+                    <select id="draft-emblem" name="emblem">
+                      <option value="mayans">Circular Emblem (Mayans-style)</option>
+                      <option value="cartography">Pixel Globe (Cartography-style)</option>
+                      <option value="team-nouns">Join-Team Mark (Team Nouns-style)</option>
+                      <option value="channelxyz">Rainbow Spectrum (ChannelXYZ-style)</option>
+                      <option value="university">Academic Crest (University-style)</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="draft-category">Pipeline Track</label>
+                    <select id="draft-category" name="category">
+                      <option value="Mapping &amp; Wayfinding Pipeline">Mapping &amp; Wayfinding Pipeline</option>
+                      <option value="Heritage &amp; Symbol Pipeline">Heritage &amp; Symbol Pipeline</option>
+                      <option value="Contributor &amp; Guild Pipeline">Contributor &amp; Guild Pipeline</option>
+                      <option value="Media &amp; Broadcast Pipeline">Media &amp; Broadcast Pipeline</option>
+                      <option value="Education &amp; Curriculum Pipeline">Education &amp; Curriculum Pipeline</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="draft-summary">Draft Overview (Non-Financial)</label>
+                  <textarea id="draft-summary" name="summary" placeholder="Describe what reviewers should evaluate. Omit token prices, minting, or unverified claims."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="wizard-step" data-step-panel="2" hidden>
+              <div class="info-callout">
+                <strong>Epistemic check:</strong> Record unknown missions, affiliations, people, and histories as <em>open questions</em> rather than inventing facts.
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="draft-q-mission">Mission — Open Question</label>
+                  <input id="draft-q-mission" name="qMission" type="text" placeholder="e.g., What public-goods goal should this concept focus on?" />
+                </div>
+                <div class="field">
+                  <label for="draft-q-affiliations">Affiliations — Open Question</label>
+                  <input id="draft-q-affiliations" name="qAffiliations" type="text" placeholder="e.g., Are any partner groups formally affiliated yet?" />
+                </div>
+                <div class="field">
+                  <label for="draft-q-people">People &amp; Stewards — Open Question</label>
+                  <input id="draft-q-people" name="qPeople" type="text" placeholder="e.g., Who is accountable for reviewing early proposals?" />
+                </div>
+                <div class="field">
+                  <label for="draft-q-history">History &amp; Provenance — Open Question</label>
+                  <input id="draft-q-history" name="qHistory" type="text" placeholder="e.g., What prior creative or community notes led to this draft?" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="wizard-step" data-step-panel="3" hidden>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="draft-sample-title">Fictional Sample Record Title</label>
+                  <input id="draft-sample-title" name="sampleTitle" type="text" placeholder="e.g., Fictional Sample: Discovery Charter Outline" />
+                </div>
+                <div class="field">
+                  <label for="draft-sample-steward">Fictional Sample Steward Name</label>
+                  <input id="draft-sample-steward" name="sampleSteward" type="text" placeholder="e.g., Casey Morgan (Fictional Sample)" />
+                </div>
+                <div class="field">
+                  <label for="draft-proposal-title">Initial Mock Proposal Discussion Title</label>
+                  <input id="draft-proposal-title" name="proposalTitle" type="text" placeholder="e.g., [FICTIONAL DRAFT] Confirm Scope &amp; Review Cadence" />
+                </div>
+                <div class="info-callout" style="margin-bottom: 0;">
+                  <strong>No pricing or minting fields:</strong> Token prices, live minting, wallet addresses, and smart contracts are intentionally excluded from this pilot.
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="wizard-step" data-step-panel="4" hidden>
+              <div class="info-callout">
+                <strong>Ready for local preview:</strong> Saving adds this draft to your local “Discover DAO Offerings” list for the current browser session only. Nothing is uploaded, published, or deployed.
+              </div>
+              <div id="wizard-review-summary" class="record-item"></div>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;">
+                <button type="submit" class="btn btn-primary">Add Draft to Local Discovery Preview</button>
+                <button type="button" class="btn btn-secondary" id="wizard-export-json">Download Draft JSON (Local)</button>
+              </div>
+            </div>
+
+            <div id="wizard-error" class="info-callout" style="border-left-color: var(--accent-danger); background: var(--accent-danger-bg); color: var(--accent-danger); margin-top: 14px;" role="alert" hidden></div>
+
+            <div class="wizard-actions">
+              <button type="button" class="btn btn-secondary" id="wizard-prev-btn" disabled>Previous Step</button>
+              <button type="button" class="btn btn-primary" id="wizard-next-btn">Next Step</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="live-preview-box" aria-label="Live offering card preview">
+          <h3>Live Card Preview (Local Draft)</h3>
+          <div id="wizard-live-card"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         VIEW 3: CERTIFICATE BUILDER MOCK
+         ================================================================= -->
+    <section
+      id="panel-certificate"
+      class="view-panel"
+      role="tabpanel"
+      aria-labelledby="tab-certificate"
+      hidden
+    >
+      <div class="section-toolbar">
+        <div>
+          <h2 class="section-heading">Certificate Builder (Mock Workflow)</h2>
+          <p class="section-sub">
+            Preview a clearly watermarked <strong>DRAFT</strong> certificate using fictional details, then walk through a mock verification and approval step. No real certificate is issued.
+          </p>
+        </div>
+      </div>
+
+      <div class="cert-layout">
+        <div class="panel-card">
+          <div class="field" style="margin-bottom: 14px;">
+            <label>Load Fictional Concept Preset</label>
+            <div class="preset-row" id="cert-presets" role="group" aria-label="Fictional certificate presets"></div>
+          </div>
+
+          <form id="cert-form" class="form-grid" novalidate>
+            <div class="field">
+              <label for="cert-template">Certificate Template</label>
+              <select id="cert-template" name="template">
+                <option value="intaglio">Archival Intaglio Seal (Mayans / Heritage)</option>
+                <option value="cartographic">Cartographic Expedition Ledger (Adventure Networks)</option>
+                <option value="guild">University &amp; Guild Citation</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="cert-recipient">Fictional Recipient Name</label>
+              <input id="cert-recipient" name="recipient" type="text" required />
+            </div>
+
+            <div class="field">
+              <label for="cert-project">Fictional Project / Pipeline Concept</label>
+              <input id="cert-project" name="project" type="text" required />
+            </div>
+
+            <div class="field">
+              <label for="cert-achievement">Fictional Achievement / Contribution</label>
+              <textarea id="cert-achievement" name="achievement" required></textarea>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="cert-start-date">Activity Start Date</label>
+                <input id="cert-start-date" name="startDate" type="date" required />
+              </div>
+              <div class="field">
+                <label for="cert-end-date">Draft Review / Issue Date</label>
+                <input id="cert-end-date" name="endDate" type="date" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cert-issuer">Fictional Issuer / Steward Body</label>
+              <input id="cert-issuer" name="issuer" type="text" required />
+            </div>
+
+            <div class="field">
+              <label for="cert-ref">Local Draft Reference ID</label>
+              <input id="cert-ref" name="refId" type="text" value="DRAFT-MOCK-2026-001" />
+            </div>
+          </form>
+        </div>
+
+        <div class="cert-stage">
+          <!-- Live DRAFT Certificate Preview -->
+          <div
+            id="certificate-paper"
+            class="certificate-paper tpl-intaglio"
+            role="region"
+            aria-label="Live draft certificate preview"
+          >
+            <div class="cert-watermark" aria-hidden="true">
+              <span id="cert-watermark-text">DRAFT • NOT ISSUED</span>
+            </div>
+
+            <div class="cert-inner-frame">
+              <div class="cert-top">
+                <div>
+                  <div class="cert-kicker" id="preview-cert-kicker">OSFD Discovery Pilot • Archival Intaglio Draft</div>
+                  <h3 class="cert-heading">Certificate of Participation (Mock Draft)</h3>
+                </div>
+                <div class="cert-seal" id="preview-cert-seal" aria-hidden="true"></div>
+              </div>
+
+              <p class="cert-label">Presented to (Fictional Sample Recipient)</p>
+              <p class="cert-recipient" id="preview-cert-recipient"></p>
+
+              <p class="cert-label">For Fictional Achievement</p>
+              <p class="cert-achievement" id="preview-cert-achievement"></p>
+
+              <div class="cert-meta-grid">
+                <div>
+                  <p class="cert-label">Project / Concept</p>
+                  <div id="preview-cert-project"></div>
+                </div>
+                <div>
+                  <p class="cert-label">Activity Dates</p>
+                  <div id="preview-cert-dates"></div>
+                </div>
+                <div>
+                  <p class="cert-label">Fictional Issuer</p>
+                  <div id="preview-cert-issuer"></div>
+                </div>
+                <div>
+                  <p class="cert-label">Draft Status &amp; Reference</p>
+                  <div id="preview-cert-status"></div>
+                </div>
+              </div>
+
+              <div class="cert-disclaimer">
+                <span>MOCK DRAFT PREVIEW ONLY — NO REAL CERTIFICATE ISSUED</span>
+                <span id="preview-cert-ref">DRAFT-MOCK-2026-001</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mock Verification & Approval Step -->
+          <div class="verify-box" aria-label="Mock verification and approval step">
+            <h3>Verification &amp; Approval Step (Mock)</h3>
+            <p class="section-sub" style="margin-bottom: 10px;">
+              Simulates a reviewer gate before any hypothetical future issuance. Stays strictly in DRAFT mode.
+            </p>
+
+            <div id="cert-verify-status" class="verify-status is-warning" role="status" aria-live="polite">
+              STATUS: UNVERIFIED DRAFT — Complete the review checklist below to run the mock verification check.
+            </div>
+
+            <div class="checklist">
+              <label class="check-row">
+                <input type="checkbox" class="cert-check" id="chk-fictional" />
+                <span>Confirmed recipient, issuer, project, and dates are clearly marked fictional / draft.</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" class="cert-check" id="chk-no-facts" />
+                <span>Confirmed unknown missions, affiliations, people, and histories are not asserted as fact.</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" class="cert-check" id="chk-no-issuance" />
+                <span>Confirmed this preview performs no real issuance, signing, minting, or external publication.</span>
+              </label>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <button type="button" class="btn btn-primary" id="cert-verify-btn">
+                Run Mock Verification &amp; Approve Draft
+              </button>
+              <button type="button" class="btn btn-secondary" id="cert-reset-approval-btn">
+                Return to Unverified Draft
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         VIEW 4: TEZOS MAINNET / SHADOWNET REGISTRY WORKBENCH (BSP 300)
+         ================================================================= -->
+    <section
+      id="panel-tezos"
+      class="view-panel"
+      role="tabpanel"
+      aria-labelledby="tab-tezos"
+      hidden
+    >
+      <div class="section-toolbar">
+        <div>
+          <h2 class="section-heading">Tezos Mainnet Certificate Registry (BSP 300-001-TEZ)</h2>
+          <p class="section-sub">
+            SmartPy 0.25.3 compiled &amp; Mainnet RPC-verified non-transferable FA2 contract (TZIP-12 / TZIP-16 / TZIP-21). Wallet-signed origination &amp; 0 XTZ issuance—never share private keys.
+          </p>
+        </div>
+        <div class="spec-links">
+          <a class="btn btn-ghost btn-sm" href="./contracts/osfd_certificates_fa2.py" target="_blank" rel="noopener noreferrer">SmartPy (.py)</a>
+          <a class="btn btn-ghost btn-sm" href="./contracts/build/osfd_certificates_fa2.tz" target="_blank" rel="noopener noreferrer">Michelson (.tz)</a>
+          <a class="btn btn-ghost btn-sm" href="./contracts/build/osfd_certificates_fa2.json" target="_blank" rel="noopener noreferrer">Micheline (.json)</a>
+          <a class="btn btn-ghost btn-sm" href="./tzip16.json" target="_blank" rel="noopener noreferrer">TZIP-16 Metadata</a>
+        </div>
+      </div>
+
+      <!-- Live Network Telemetry + Network Selector -->
+      <div class="telemetry-bar" role="region" aria-label="Tezos network telemetry">
+        <span id="tezos-live-telemetry">INITIALIZING TEZOS TELEMETRY…</span>
+        <div class="telemetry-controls">
+          <label for="tezos-network-select" style="font-weight: 700;">NETWORK:</label>
+          <select id="tezos-network-select">
+            <option value="mainnet">Tezos Mainnet (Production)</option>
+            <option value="shadownet">Tezos Shadownet (Active Testnet)</option>
+          </select>
+          <button type="button" class="btn btn-primary btn-sm" id="tezos-connect-btn">
+            Connect Tezos Wallet (Beacon)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="tezos-disconnect-btn" hidden>
+            Disconnect
+          </button>
+        </div>
+      </div>
+
+      <div id="tezos-wallet-status" class="verify-status is-warning" role="status" aria-live="polite"></div>
+
+      <p id="tezos-faucet-note" class="info-callout" hidden>
+        <strong>Shadownet Testnet Selected:</strong> Ghostnet was retired in 2026; Shadownet (<code>NetXsqzbfFenSTS</code>) is the active Tezos testnet. Get free test XTZ at
+        <a href="https://faucet.shadownet.teztnets.com" target="_blank" rel="noopener noreferrer">faucet.shadownet.teztnets.com</a> for dry-run origination before deploying on Mainnet.
+      </p>
+
+      <div class="tezos-grid">
+        <!-- Column 1: Step A Originate + CLI Fallback -->
+        <div class="panel-card">
+          <h3 class="spec-section-title">Step 1 — Originate FA2 Certificate Contract (0 XTZ Balance)</h3>
+          <p class="section-sub" style="margin-bottom: 14px;">
+            Deploys <code>OsfdCertificatesFA2</code> (~15.2 KB compact Micheline, ~0.6–0.9 XTZ storage burn). Enforces soulbound transfers (<code>FA2_TX_DENIED</code>), zero XTZ acceptance (<code>OSFD_NO_XTZ_ACCEPTED</code>), and 2-step multisig admin handoff.
+          </p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="orig-admin-address">Initial Administrator Address (tz1/tz2/tz3/tz4 or tzSafe KT1)</label>
+              <input id="orig-admin-address" type="text" placeholder="tz1… or KT1… (auto-fills when wallet connects)" autocomplete="off" />
+              <span class="field-hint">Tip: You can originate from a tz1 wallet today and transfer to a tzSafe multisig later via <code>propose_administrator</code>.</span>
+            </div>
+
+            <div class="field">
+              <label for="orig-metadata-url">TZIP-16 Contract Metadata URI</label>
+              <input id="orig-metadata-url" type="url" />
+            </div>
+
+            <div id="orig-status" class="verify-status is-warning" role="status" aria-live="polite">
+              STATUS: READY — Run Live RPC Pre-Flight Typecheck, or connect your wallet via Beacon to originate on Tezos.
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <button type="button" class="btn btn-secondary" id="orig-preflight-btn">
+                Run Live Tezos RPC Pre-Flight Check
+              </button>
+              <button type="button" class="btn btn-primary" id="orig-deploy-btn">
+                Originate Contract via Wallet
+              </button>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border-subtle);">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+              <strong style="font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase;">
+                Alternative: Octez CLI Origination Command
+              </strong>
+              <button type="button" class="btn btn-ghost btn-sm" id="tezos-copy-octez-btn">Copy CLI</button>
+            </div>
+            <pre id="tezos-octez-cmd" class="code-block"></pre>
+          </div>
+        </div>
+
+        <!-- Column 2: Step B Live KT1 Inspector -->
+        <div class="panel-card">
+          <h3 class="spec-section-title">Step 2 — Live On-Chain Contract Inspector (TzKT)</h3>
+          <p class="section-sub" style="margin-bottom: 14px;">
+            Verify any originated <code>KT1…</code> OSFD certificate contract directly against live Tezos blockchain state via TzKT.
+          </p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="inspect-kt1-input">Originated Contract Address (KT1…)</label>
+              <div style="display: flex; gap: 8px;">
+                <input id="inspect-kt1-input" type="text" placeholder="KT1…" autocomplete="off" />
+                <button type="button" class="btn btn-primary btn-sm" id="inspect-kt1-btn" style="flex-shrink: 0;">
+                  Inspect Live
+                </button>
+              </div>
+            </div>
+
+            <div id="inspect-status" class="verify-status is-warning" role="status" aria-live="polite">
+              No KT1 loaded yet. Originate a contract in Step 1 or paste an existing KT1 address above.
+            </div>
+
+            <div id="inspect-results"></div>
+          </div>
+        </div>
+
+        <!-- Column 3: Step C Issue Real Non-Transferable Certificate -->
+        <div class="panel-card">
+          <h3 class="spec-section-title">Step 3 — Issue Soulbound Certificate On-Chain (0 XTZ)</h3>
+          <p class="section-sub" style="margin-bottom: 14px;">
+            Administrator-only call to <code>issue_certificate</code>. Strictly 0 XTZ; Mainnet blocks any text containing “Fictional”, “Sample”, or “Mock”.
+          </p>
+
+          <form id="chain-issue-form" class="form-grid" novalidate>
+            <div class="field">
+              <label for="chain-recipient-addr">Recipient Tezos Address (tz1/tz2/tz3/tz4)</label>
+              <input id="chain-recipient-addr" type="text" placeholder="tz1…" required autocomplete="off" />
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="chain-concept-id">OSFD Track</label>
+                <select id="chain-concept-id">
+                  <option value="mayans">mayans (BSP 100-001)</option>
+                  <option value="cartography">cartography (BSP 100-002)</option>
+                  <option value="team-nouns">team-nouns (BSP 200-003)</option>
+                  <option value="channelxyz">channelxyz (BSP 200-004)</option>
+                  <option value="university">university (BSP 200-005)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="chain-dates">Verified Date / Period</label>
+                <input id="chain-dates" type="text" placeholder="2026-12-22" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="chain-cert-name">Certificate Title (TZIP-21 Name)</label>
+              <input id="chain-cert-name" type="text" placeholder="e.g., OSFD Genesis Stewardship Certificate #0" required />
+            </div>
+
+            <div class="field">
+              <label for="chain-recipient-label">Recipient Display Name (Optional)</label>
+              <input id="chain-recipient-label" type="text" placeholder="Verified recipient name or handle" />
+            </div>
+
+            <div class="field">
+              <label for="chain-achievement">Verified Contribution / Achievement</label>
+              <textarea id="chain-achievement" required placeholder="Describe the verified review or milestone recorded on Tezos."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="chain-issuer">Issuing Steward / Working Group</label>
+              <input id="chain-issuer" type="text" placeholder="e.g., OSFD Discovery Stewardship Desk" required />
+            </div>
+
+            <label class="check-row">
+              <input type="checkbox" id="chain-confirm-real" />
+              <span>I confirm these details are verified records (not fictional samples) and understand Tezos on-chain issuance is permanent and non-financial (0 XTZ).</span>
+            </label>
+
+            <div id="chain-issue-status" class="verify-status is-warning" role="status" aria-live="polite">
+              Ready once wallet is connected and KT1 contract is loaded in Step 2.
+            </div>
+
+            <div>
+              <button type="submit" class="btn btn-primary" id="chain-issue-btn">
+                Sign &amp; Issue Certificate on Tezos (0 XTZ)
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Column 4: Step D Safe 2-Step Admin Handoff & Revocation -->
+        <div class="panel-card">
+          <h3 class="spec-section-title">Step 4 — Safe Governance &amp; Revocation (Admin)</h3>
+          <p class="section-sub" style="margin-bottom: 14px;">
+            Two-step administrator transfer protects against mistyped addresses when handing authority to a <strong>tzSafe multisig (KT1)</strong> or hardware wallet.
+          </p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="gov-new-admin">Propose New Administrator / Multisig (Step 1)</label>
+              <div style="display: flex; gap: 8px;">
+                <input id="gov-new-admin" type="text" placeholder="KT1… (tzSafe) or tz1…" autocomplete="off" />
+                <button type="button" class="btn btn-secondary btn-sm" id="gov-propose-btn" style="flex-shrink: 0;">
+                  Propose
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <button type="button" class="btn btn-ghost btn-sm" id="gov-accept-btn">
+                Accept Administrator Role (Step 2 — Pending Admin Wallet)
+              </button>
+            </div>
+
+            <div style="padding-top: 12px; border-top: 1px solid var(--border-subtle);" class="form-grid">
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="gov-revoke-id">Revoke Token ID</label>
+                  <input id="gov-revoke-id" type="number" min="0" placeholder="0" />
+                </div>
+                <div class="field">
+                  <label for="gov-revoke-reason">Audit Revocation Reason</label>
+                  <input id="gov-revoke-reason" type="text" placeholder="e.g., Superseded by v2 record" />
+                </div>
+              </div>
+              <div>
+                <button type="button" class="btn btn-secondary btn-sm" id="gov-revoke-btn">
+                  Sign Auditable Revocation
+                </button>
+              </div>
+            </div>
+
+            <div id="gov-status" class="verify-status is-warning" role="status" aria-live="polite">
+              Governance calls require the active administrator (or pending administrator) wallet connected via Beacon.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       EXPLORE / DETAIL MODAL FOR EACH CONCEPT
+       ================================================================= -->
+  <div
+    id="detail-backdrop"
+    class="modal-backdrop"
+    hidden
+  >
+    <div
+      id="detail-modal"
+      class="detail-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detail-title"
+      tabindex="-1"
+    >
+      <div class="detail-header" id="detail-header">
+        <div class="detail-header-left">
+          <div class="detail-emblem" id="detail-emblem" aria-hidden="true"></div>
+          <div>
+            <div class="badge-row" id="detail-badges"></div>
+            <h2 class="detail-title" id="detail-title"></h2>
+            <p class="card-subtitle" id="detail-subtitle"></p>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" id="detail-open-cert">
+            Use in Certificate Mock
+          </button>
+          <button type="button" class="detail-close" id="detail-close-btn" aria-label="Close concept detail view">
+            Close (Esc)
+          </button>
+        </div>
+      </div>
+
+      <div class="detail-tabs" role="tablist" aria-label="Concept detail sections">
+        <button type="button" class="detail-tab" role="tab" id="dtab-overview" aria-controls="dpanel-overview" aria-selected="true" data-dtab="overview">
+          Overview &amp; Open Questions
+        </button>
+        <button type="button" class="detail-tab" role="tab" id="dtab-records" aria-controls="dpanel-records" aria-selected="false" tabindex="-1" data-dtab="records">
+          Fictional Sample Records
+        </button>
+        <button type="button" class="detail-tab" role="tab" id="dtab-proposals" aria-controls="dpanel-proposals" aria-selected="false" tabindex="-1" data-dtab="proposals">
+          Mock Proposal &amp; Discussion
+        </button>
+      </div>
+
+      <div class="detail-body">
+        <div id="dpanel-overview" class="detail-panel" role="tabpanel" aria-labelledby="dtab-overview"></div>
+        <div id="dpanel-records" class="detail-panel" role="tabpanel" aria-labelledby="dtab-records" hidden></div>
+        <div id="dpanel-proposals" class="detail-panel" role="tabpanel" aria-labelledby="dtab-proposals" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>OSFD DAO Discovery Pilot</strong> — Bell Labs Utility Spec (BSP 100 / 200 / 300) • SmartPy 0.25.3 Tezos FA2 Registry.
+      </div>
+      <div>
+        Discovery samples are fictional • Unknowns marked as open questions • 0 XTZ non-financial registry • Self-custodied Beacon signing.
+      </div>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script src="./tezos-bundle.js"></script>
+  <script src="./app.js"></script>
+  <script src="./tezos-ui.js"></script>
+</body>
+</html>

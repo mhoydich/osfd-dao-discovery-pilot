@@ -1,0 +1,65 @@
+{
+  "name": "OSFD DAO Discovery Pilot — Non-Transferable Certificates",
+  "description": "Bell Labs Utility specification (BSP 300-001-TEZ): Soulbound FA2 (TZIP-12 / TZIP-16 / TZIP-21) participation and stewardship certificate registry for the OSFD DAO Discovery Pilot (Mayans, Cartography / Adventure Networks, Team Nouns, ChannelXYZ, University). Strictly non-financial: rejects any attached XTZ and denies token transfers.",
+  "version": "1.0.0",
+  "license": {
+    "name": "CC0-1.0"
+  },
+  "authors": [
+    "OSFD DAO Discovery Pilot"
+  ],
+  "homepage": "https://mhoydich.github.io/osfd-dao-discovery-pilot/",
+  "source": {
+    "tools": [
+      "SmartPy 0.25.3"
+    ],
+    "location": "https://mhoydich.github.io/osfd-dao-discovery-pilot/contracts/osfd_certificates_fa2.py"
+  },
+  "interfaces": [
+    "TZIP-012",
+    "TZIP-016",
+    "TZIP-021"
+  ],
+  "errors": [
+    {
+      "error": { "string": "FA2_TX_DENIED" },
+      "expansion": { "string": "Certificates issued by this contract are non-transferable (soulbound)." },
+      "languages": ["en"]
+    },
+    {
+      "error": { "string": "FA2_OPERATORS_UNSUPPORTED" },
+      "expansion": { "string": "Operators are disabled because certificates cannot be transferred." },
+      "languages": ["en"]
+    },
+    {
+      "error": { "string": "OSFD_NO_XTZ_ACCEPTED" },
+      "expansion": { "string": "This registry is strictly non-financial and rejects any attached XTZ." },
+      "languages": ["en"]
+    },
+    {
+      "error": { "string": "OSFD_CONTRACT_PAUSED" },
+      "expansion": { "string": "New certificate issuance is currently paused by the administrator." },
+      "languages": ["en"]
+    },
+    {
+      "error": { "string": "FA2_NOT_ADMIN" },
+      "expansion": { "string": "Caller is not the active contract administrator." },
+      "languages": ["en"]
+    },
+    {
+      "error": { "string": "OSFD_NOT_PENDING_ADMIN" },
+      "expansion": { "string": "Caller is not the proposed pending administrator." },
+      "languages": ["en"]
+    },
+    {
+      "error": { "string": "OSFD_NO_PENDING_ADMIN" },
+      "expansion": { "string": "No pending administrator proposal is active." },
+      "languages": ["en"]
+    },
+    {
+      "error": { "string": "FA2_TOKEN_UNDEFINED" },
+      "expansion": { "string": "The requested certificate token_id does not exist." },
+      "languages": ["en"]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "prim": "Pair",
+  "args": [
+    { "string": "tz1UyQDepgtUBnWjyzzonqeDwaiWoQzRKSP5" },
+    {
+      "prim": "Pair",
+      "args": [
+        [],
+        {
+          "prim": "Pair",
+          "args": [
+            [],
+            {
+              "prim": "Pair",
+              "args": [
+                [
+                  {
+                    "prim": "Elt",
+                    "args": [
+                      { "string": "" },
+                      { "bytes": "68747470733a2f2f6d686f79646963682e6769746875622e696f2f6f7366642d64616f2d646973636f766572792d70696c6f742f747a697031362e6a736f6e" }
+                    ]
+                  }
+                ],
+                { "prim": "Pair", "args": [ { "int": "0" }, { "prim": "Pair", "args": [ { "prim": "False" }, { "prim": "Pair", "args": [ { "prim": "None" }, [] ] } ] } ] }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
