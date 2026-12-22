@@ -24,110 +24,28 @@
   };
 
   /* ------------------------------------------------------------------
-     Bespoke Inline SVG Emblems (No external images or CDNs)
+     Authentic Archival OSFD Visual Assets (Zero floating-noggle placeholders)
      ------------------------------------------------------------------ */
   function getEmblemSVG(key) {
     switch (key) {
       case "mayans":
-        // Circular geometric emblem (Mayans)
-        return `
-          <svg viewBox="0 0 100 100" width="100%" height="100%" role="img" aria-label="Mayans circular emblem">
-            <circle cx="50" cy="50" r="46" fill="#0f6e5c" />
-            <circle cx="50" cy="50" r="39" fill="none" stroke="#f6d58c" stroke-width="2.5" stroke-dasharray="6 4" />
-            <circle cx="50" cy="50" r="31" fill="#134e43" stroke="#e6f4f0" stroke-width="2" />
-            <polygon points="50,18 56,28 44,28" fill="#f6d58c" />
-            <polygon points="50,82 56,72 44,72" fill="#f6d58c" />
-            <polygon points="18,50 28,44 28,56" fill="#f6d58c" />
-            <polygon points="82,50 72,44 72,56" fill="#f6d58c" />
-            <rect x="35" y="35" width="30" height="30" rx="4" fill="none" stroke="#f6d58c" stroke-width="2.2" transform="rotate(45 50 50)" />
-            <circle cx="50" cy="50" r="11" fill="#f6d58c" />
-            <circle cx="50" cy="50" r="5" fill="#0f6e5c" />
-          </svg>
-        `;
+        return `<img src="./assets/mayans-badge.png" alt="Mayans concentric black and vermilion Mesoamerican glyph badge" class="art-img" />`;
 
       case "cartography":
-        // Pixel globe + Adventure Networks compass ticks (Cartography)
-        return `
-          <svg viewBox="0 0 100 100" width="100%" height="100%" shape-rendering="crispEdges" role="img" aria-label="Cartography pixel globe emblem">
-            <rect x="0" y="0" width="100" height="100" rx="14" fill="#eaf3fc" />
-            <!-- Pixel Globe Circle -->
-            <rect x="34" y="14" width="32" height="6" fill="#1d5fa7" />
-            <rect x="24" y="20" width="52" height="6" fill="#1d5fa7" />
-            <rect x="18" y="26" width="64" height="8" fill="#1d5fa7" />
-            <rect x="14" y="34" width="72" height="32" fill="#1d5fa7" />
-            <rect x="18" y="66" width="64" height="8" fill="#1d5fa7" />
-            <rect x="24" y="74" width="52" height="6" fill="#1d5fa7" />
-            <rect x="34" y="80" width="32" height="6" fill="#1d5fa7" />
-            <!-- Pixel Continents -->
-            <rect x="28" y="24" width="14" height="8" fill="#46a57c" />
-            <rect x="22" y="32" width="18" height="10" fill="#46a57c" />
-            <rect x="28" y="42" width="10" height="8" fill="#46a57c" />
-            <rect x="54" y="28" width="18" height="8" fill="#46a57c" />
-            <rect x="50" y="36" width="24" height="12" fill="#46a57c" />
-            <rect x="58" y="48" width="12" height="10" fill="#46a57c" />
-            <rect x="34" y="56" width="14" height="10" fill="#5ec296" />
-            <rect x="40" y="66" width="10" height="8" fill="#5ec296" />
-            <!-- Adventure Network Waypoint Nodes -->
-            <rect x="30" y="34" width="4" height="4" fill="#f6d58c" />
-            <rect x="60" y="40" width="4" height="4" fill="#f6d58c" />
-            <rect x="42" y="60" width="4" height="4" fill="#f6d58c" />
-            <!-- Pixel grid highlight lines -->
-            <rect x="14" y="48" width="72" height="2" fill="rgba(255,255,255,0.28)" />
-            <rect x="49" y="14" width="2" height="72" fill="rgba(255,255,255,0.28)" />
-          </svg>
-        `;
+        return `<img src="./assets/cartography-globe.png" alt="Cartography Adventure Networks 16x16 black-outlined pixel globe" class="art-img is-pixel" />`;
 
       case "team-nouns":
-        // Join-team modular visual (Team Nouns)
-        return `
-          <svg viewBox="0 0 100 100" width="100%" height="100%" shape-rendering="crispEdges" role="img" aria-label="Team Nouns join-team visual">
-            <rect x="4" y="4" width="92" height="92" rx="14" fill="#fdf0ed" />
-            <!-- Iconic blocky glasses cue -->
-            <rect x="14" y="24" width="26" height="22" fill="#b8432e" />
-            <rect x="48" y="24" width="26" height="22" fill="#b8432e" />
-            <rect x="40" y="31" width="8" height="6" fill="#b8432e" />
-            <rect x="74" y="31" width="10" height="6" fill="#b8432e" />
-            <rect x="19" y="29" width="8" height="12" fill="#ffffff" />
-            <rect x="27" y="29" width="8" height="12" fill="#17191e" />
-            <rect x="53" y="29" width="8" height="12" fill="#ffffff" />
-            <rect x="61" y="29" width="8" height="12" fill="#17191e" />
-            <!-- Join-Team pill & plus badge -->
-            <rect x="16" y="58" width="68" height="24" rx="6" fill="#17191e" />
-            <rect x="25" y="68" width="12" height="4" fill="#f6d58c" />
-            <rect x="29" y="64" width="4" height="12" fill="#f6d58c" />
-            <rect x="44" y="66" width="30" height="4" fill="#ffffff" />
-            <rect x="44" y="73" width="20" height="3" fill="#eab3a8" />
-          </svg>
-        `;
+        return `<img src="./assets/team-nouns-poster.png" alt="Join Team Nouns archival poster featuring whole 32x32 CC0 Cactus and Cloud Nouns" class="art-img is-pixel" />`;
+
+      case "noun-105":
+        return `<img src="./assets/noun-105.svg" alt="Whole CC0 Moose Noun #105 from OSFD archive" class="art-img is-pixel" />`;
 
       case "channelxyz":
-        // Rainbow spectrum mark (ChannelXYZ)
-        return `
-          <svg viewBox="0 0 100 100" width="100%" height="100%" role="img" aria-label="ChannelXYZ rainbow mark">
-            <rect x="4" y="4" width="92" height="92" rx="14" fill="#17191e" />
-            <path d="M 18 70 A 32 32 0 0 1 82 70" fill="none" stroke="#e5484d" stroke-width="7" stroke-linecap="round" />
-            <path d="M 25 70 A 25 25 0 0 1 75 70" fill="none" stroke="#f5a623" stroke-width="7" stroke-linecap="round" />
-            <path d="M 32 70 A 18 18 0 0 1 68 70" fill="none" stroke="#30a46c" stroke-width="7" stroke-linecap="round" />
-            <path d="M 39 70 A 11 11 0 0 1 61 70" fill="none" stroke="#2d7ff9" stroke-width="7" stroke-linecap="round" />
-            <circle cx="50" cy="70" r="5" fill="#b36ae2" />
-          </svg>
-        `;
+        return `<img src="./assets/channelxyz-mark.svg" alt="ChannelXYZ four-ribbon retro broadcast spectrum mark" class="art-img" />`;
 
       case "university":
       default:
-        // Academic crest / columns (University)
-        return `
-          <svg viewBox="0 0 100 100" width="100%" height="100%" role="img" aria-label="University crest emblem">
-            <rect x="4" y="4" width="92" height="92" rx="14" fill="#fcf5e8" />
-            <polygon points="50,16 84,32 16,32" fill="#9a6412" />
-            <rect x="18" y="34" width="64" height="5" fill="#17191e" />
-            <rect x="24" y="42" width="8" height="28" fill="#9a6412" />
-            <rect x="46" y="42" width="8" height="28" fill="#9a6412" />
-            <rect x="68" y="42" width="8" height="28" fill="#9a6412" />
-            <rect x="16" y="72" width="68" height="6" fill="#17191e" />
-            <rect x="12" y="80" width="76" height="5" fill="#9a6412" />
-          </svg>
-        `;
+        return `<img src="./assets/university-poster.jpg" alt="OSFD University commissioned campus illustration" class="art-img is-cover" />`;
     }
   }
 
@@ -480,12 +398,93 @@
   });
 
   function renderDetailPanels(concept) {
+    let creativeSpecimenHTML = "";
+    if (concept.id === "mayans") {
+      creativeSpecimenHTML = `
+        <div class="specimen-box">
+          <div class="specimen-header">
+            <strong>Archive Creative Spec — Mayan_Badges_D5 (3-Layer Generative System)</strong>
+            <span class="badge badge-draft">Black &amp; Vermilion Layers</span>
+          </div>
+          <div class="mayan-composer">
+            <div class="mayan-stage" aria-label="Live composed Mayan glyph badge">
+              <img id="mayan-layer-outer" src="./assets/mayan-outer-1-black.png" alt="Mayan outer glyph ring" />
+              <img id="mayan-layer-inner" src="./assets/mayan-inner-1-red.png" alt="Mayan inner calendrical ring" />
+              <img id="mayan-layer-icon" src="./assets/mayan-icon-kukul-black.png" alt="Mayan central icon glyph" />
+            </div>
+            <div class="form-grid" style="flex: 1;">
+              <div class="field">
+                <label for="mayan-outer-sel">01 — Outer Glyph Ring</label>
+                <select id="mayan-outer-sel">
+                  <option value="outer-1-black.png">Ring 1 — Ink Black</option>
+                  <option value="outer-1-red.png">Ring 1 — Vermilion Red</option>
+                  <option value="outer-2-black.png">Ring 2 — Ink Black</option>
+                  <option value="outer-3-black.png">Ring 3 — Ink Black</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="mayan-inner-sel">02 — Inner Glyph Ring</label>
+                <select id="mayan-inner-sel">
+                  <option value="inner-1-red.png">Inner Ring 1 — Vermilion Red</option>
+                  <option value="inner-1-black.png">Inner Ring 1 — Ink Black</option>
+                  <option value="inner-2-red.png">Inner Ring 2 — Vermilion Red</option>
+                  <option value="inner-3-red.png">Inner Ring 3 — Vermilion Red</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="mayan-icon-sel">03 — Central Mesoamerican Glyph</label>
+                <select id="mayan-icon-sel">
+                  <option value="icon-kukul-black.png">Kukul (Black)</option>
+                  <option value="icon-kukul-red.png">Kukul (Vermilion)</option>
+                  <option value="icon-sunlion-black.png">Sunlion (Black)</option>
+                  <option value="icon-temple-black.png">Stepped Temple (Black)</option>
+                  <option value="icon-eagle-black.png">Eagle (Black)</option>
+                  <option value="icon-windgod-black.png">Wind God (Black)</option>
+                  <option value="icon-map-black.png">Codex Map (Black)</option>
+                  <option value="icon-mask-black.png">Ceremonial Mask (Black)</option>
+                  <option value="icon-scale-black.png">Balance Scale (Black)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (concept.id === "team-nouns") {
+      creativeSpecimenHTML = `
+        <div class="specimen-box">
+          <div class="specimen-header">
+            <strong>Archive Creative Rule — Whole 32×32 CC0 Nouns Only (Never Isolated Noggles)</strong>
+            <span class="badge badge-draft">OSFD Landing Kit SVGs</span>
+          </div>
+          <div class="nouns-roster">
+            <figure class="noun-tile">
+              <img src="./assets/noun-1.svg" alt="Whole CC0 Planet Noun #1" class="art-img is-pixel" />
+              <figcaption>Noun #1 • Planet</figcaption>
+            </figure>
+            <figure class="noun-tile">
+              <img src="./assets/noun-105.svg" alt="Whole CC0 Moose Noun #105" class="art-img is-pixel" />
+              <figcaption>Noun #105 • Moose</figcaption>
+            </figure>
+            <figure class="noun-tile">
+              <img src="./assets/noun-205.svg" alt="Whole CC0 UFO Noun #205" class="art-img is-pixel" />
+              <figcaption>Noun #205 • UFO</figcaption>
+            </figure>
+            <figure class="noun-tile">
+              <img src="./assets/noun-227.svg" alt="Whole CC0 Fishbowl Noun #227" class="art-img is-pixel" />
+              <figcaption>Noun #227 • Fishbowl</figcaption>
+            </figure>
+          </div>
+        </div>
+      `;
+    }
+
     // 1. Overview & Open Questions
     document.getElementById("dpanel-overview").innerHTML = `
       <p style="margin-top: 0; font-size: 1rem; color: var(--text-primary);">${escapeHTML(concept.summary)}</p>
       <div class="info-callout">
         <strong>Archival Creative Note:</strong> ${escapeHTML(concept.historicalNote)}
       </div>
+      ${creativeSpecimenHTML}
       <h3 style="margin: 18px 0 6px; font-family: var(--font-display);">Open Questions (Unknowns — Not Stated as Facts)</h3>
       <p class="section-sub" style="margin-bottom: 12px;">
         Missions, affiliations, people, and histories for this concept remain unverified and are intentionally tracked as questions.
@@ -503,6 +502,21 @@
           .join("")}
       </div>
     `;
+
+    if (concept.id === "mayans") {
+      const bindLayer = (selId, imgId) => {
+        const sel = document.getElementById(selId);
+        const img = document.getElementById(imgId);
+        if (sel && img) {
+          sel.addEventListener("change", () => {
+            img.src = `./assets/mayan-${sel.value}`;
+          });
+        }
+      };
+      bindLayer("mayan-outer-sel", "mayan-layer-outer");
+      bindLayer("mayan-inner-sel", "mayan-layer-inner");
+      bindLayer("mayan-icon-sel", "mayan-layer-icon");
+    }
 
     // 2. Fictional Sample Records
     document.getElementById("dpanel-records").innerHTML = `
@@ -930,8 +944,8 @@
         emblem: "cartography"
       },
       guild: {
-        kicker: "OSFD Discovery Pilot • University & Guild Citation Draft",
-        emblem: "university"
+        kicker: "OSFD Discovery Pilot • Team Nouns & Guild Citation Draft",
+        emblem: "noun-105"
       }
     };
     const chosen = tplMeta[tpl] || tplMeta.intaglio;

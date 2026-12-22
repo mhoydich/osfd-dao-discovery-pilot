@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="ChannelXYZ four-ribbon broadcast spectrum monogram">
+  <rect width="240" height="240" fill="#ffffff" />
+  <g transform="translate(26, 26) scale(0.86)">
+    <!-- Parallel 4-band broadcast C arc (#D92323, #F2991A, #0FA343, #7A2EA6) -->
+    <path d="M 102 32 A 54 54 0 1 0 102 140 L 178 140" fill="none" stroke="#d92323" stroke-width="11" stroke-linecap="butt" />
+    <path d="M 102 43 A 43 43 0 1 0 102 129 L 178 129" fill="none" stroke="#f2991a" stroke-width="11" stroke-linecap="butt" />
+    <path d="M 102 54 A 32 32 0 1 0 102 118 L 178 118" fill="none" stroke="#0fa343" stroke-width="11" stroke-linecap="butt" />
+    <path d="M 102 65 A 21 21 0 1 0 102 107 L 178 107" fill="none" stroke="#7a2ea6" stroke-width="11" stroke-linecap="butt" />
+    <!-- Interlocking diagonal broadcast ribbon -->
+    <path d="M 110 88 L 146 28 L 146 145" fill="none" stroke="#d92323" stroke-width="9" stroke-linejoin="miter" />
+    <path d="M 121 88 L 155 28 L 155 145" fill="none" stroke="#f2991a" stroke-width="9" stroke-linejoin="miter" />
+    <path d="M 132 88 L 164 28 L 164 145" fill="none" stroke="#0fa343" stroke-width="9" stroke-linejoin="miter" />
+    <path d="M 143 88 L 173 28 L 173 145" fill="none" stroke="#7a2ea6" stroke-width="9" stroke-linejoin="miter" />
+    <rect x="106" y="84" width="76" height="6" fill="#d92323" />
+    <rect x="106" y="90" width="76" height="6" fill="#f2991a" />
+    <rect x="106" y="96" width="76" height="6" fill="#0fa343" />
+    <rect x="106" y="102" width="76" height="6" fill="#7a2ea6" />
+  </g>
+  <text x="120" y="214" text-anchor="middle" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="800" font-size="27" letter-spacing="0.5" fill="#111317">ChannelXYZ</text>
+</svg>

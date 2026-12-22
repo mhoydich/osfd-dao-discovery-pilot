@@ -617,22 +617,117 @@ textarea {
 }
 
 .emblem-frame {
-  width: 76px;
-  height: 76px;
+  width: 82px;
+  height: 82px;
   border-radius: var(--radius-sm);
   background: var(--bg-surface);
   border: 1px solid var(--border-ink);
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  padding: 6px;
+  padding: 5px;
+  overflow: hidden;
 }
 
 .concept-card.is-featured .emblem-frame {
-  width: 104px;
-  height: 104px;
+  width: 116px;
+  height: 116px;
   border-width: 2px;
-  padding: 8px;
+  padding: 6px;
+}
+
+.art-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.art-img.is-pixel {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.art-img.is-cover {
+  object-fit: cover;
+}
+
+.specimen-box {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-ink);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+
+.specimen-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mayan-composer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.mayan-stage {
+  position: relative;
+  width: 184px;
+  height: 184px;
+  background: #ffffff;
+  border: 2px solid var(--border-ink);
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.mayan-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.nouns-roster {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.noun-tile {
+  margin: 0;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.noun-tile img {
+  width: 72px;
+  height: 72px;
+}
+
+.noun-tile figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-align: center;
 }
 
 .card-visual-meta {
@@ -1235,7 +1330,7 @@ textarea {
 }
 
 .certificate-paper.tpl-intaglio {
-  border-top: 6px solid #0f6e5c;
+  border-top: 6px solid #b82026;
   background: #fcfdfc;
 }
 
@@ -1592,7 +1687,8 @@ textarea {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .stepper {
+  .stepper,
+  .nouns-roster {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 

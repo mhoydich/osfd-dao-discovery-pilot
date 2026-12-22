@@ -21,19 +21,19 @@ window.OSFD_PILOT_DATA = {
     {
       id: "mayans",
       name: "Mayans",
-      subtitle: "Circular Emblem Concept",
+      subtitle: "Generative Concentric Glyph Badge (Black & Vermilion)",
       priority: "featured",
       priorityRank: 1,
-      category: "Heritage & Symbol Pipeline",
-      creativeCue: "Circular emblem from OSFD creative",
-      statusBadge: "Priority Concept • Draft",
-      accent: "#0f6e5c",
-      accentSoft: "#e6f4f0",
-      accentBorder: "#9ad1c4",
+      category: "Generative Glyph Badge Pipeline",
+      creativeCue: "Concentric black outer glyph ring, vermilion-red inner ring & central Mesoamerican icon from OSFD Mayan_Badges_D5",
+      statusBadge: "Priority Concept • Archive Art",
+      accent: "#b82026",
+      accentSoft: "#fdf0f0",
+      accentBorder: "#e39c9f",
       summary:
-        "Pipeline concept represented by a geometric circular emblem in the OSFD creative. Highlighted as a primary review track to explore how symbolic identity, open-ended stewardship questions, and fictional sample artifacts can be structured before any real charter exists.",
+        "Pipeline concept represented by a 3-layer generative Mesoamerican circular badge system (outer glyph ring, inner calendrical ring, and central icon in ink-black and vermilion red) from the OSFD presentation and Mayan_Badges_D5 archive. Highlighted as a primary review track alongside Cartography.",
       historicalNote:
-        "Archival creative included a historical '1 ETH' label; omitted here as it is not a current price and no minting or purchase flow exists.",
+        "Artwork sourced from archival OSFD Presentation & Mayan_Badges_D5 (outer rings, inner rings, and 15 icon motifs including kukul, sunlion, temple, eagle, windgod, map, mask, and scale). Any historical 1 ETH label is omitted; current mission and stewardship remain open questions.",
       openQuestions: [
         {
           topic: "Mission",
@@ -125,19 +125,19 @@ window.OSFD_PILOT_DATA = {
     {
       id: "cartography",
       name: "Cartography",
-      subtitle: "Adventure Networks • Pixel Globe",
+      subtitle: "Adventure Networks • naming service_networks_community data",
       priority: "featured",
       priorityRank: 2,
-      category: "Mapping & Wayfinding Pipeline",
-      creativeCue: "Pixel globe and 'Adventure Networks' from OSFD creative",
-      statusBadge: "Priority Concept • Draft",
-      accent: "#1d5fa7",
-      accentSoft: "#eaf3fc",
-      accentBorder: "#9ec2eb",
+      category: "Mapping & Community Data Pipeline",
+      creativeCue: "16x16 black-outlined pixel globe & 'naming service_networks_community data' from archival Adventure Networks poster",
+      statusBadge: "Priority Concept • Archive Art",
+      accent: "#0077a8",
+      accentSoft: "#eaf4f9",
+      accentBorder: "#8bc2db",
       summary:
-        "Pipeline concept paired with a pixel globe mark and the phrase 'Adventure Networks' in the OSFD creative. Highlighted alongside Mayans as a priority showcase for exploring networked wayfinding, fictional field-note directories, and collaborative mapping drafts.",
+        "Pipeline concept paired with a crisp black-outlined pixel globe, 'naming service_networks_community data', and 'Adventure Networks' in the archival OSFD poster. Highlighted alongside Mayans as a priority track to explore open crowdsourced mapping and community data directories.",
       historicalNote:
-        "Archival creative included a historical '1 ETH' label; omitted here as it is not a current price and no minting or purchase flow exists.",
+        "Cropped cleanly from archival Cartography_Poster_Landing_Page to omit the historical 'Mint / 1 ETH' footer (not a current price; no live paid minting).",
       openQuestions: [
         {
           topic: "Mission",
@@ -221,19 +221,19 @@ window.OSFD_PILOT_DATA = {
     {
       id: "team-nouns",
       name: "Team Nouns",
-      subtitle: "Join-Team Collaborative Visual",
+      subtitle: "Join Team Nouns • Whole CC0 Nouns",
       priority: "pipeline",
       priorityRank: 3,
       category: "Contributor & Guild Pipeline",
-      creativeCue: "Join-team visual from OSFD creative",
-      statusBadge: "Pipeline Concept • Draft",
-      accent: "#b8432e",
-      accentSoft: "#fdf0ed",
-      accentBorder: "#eab3a8",
+      creativeCue: "Archival 'Join Team Nouns' generative poster featuring whole 32x32 CC0 Nouns (never isolated noggles)",
+      statusBadge: "Pipeline Concept • Whole Nouns",
+      accent: "#c9581a",
+      accentSoft: "#fdf2eb",
+      accentBorder: "#eab89a",
       summary:
-        "Pipeline concept represented by a 'join-team' visual in the OSFD creative. Explores how onboarding pathways, contributor squads, and non-binding working-group drafts might be presented for review.",
+        "Pipeline concept represented by the archival 'Join Team Nouns' poster showing full 32×32 whole CC0 Nouns (olive Cactus Noun & Cloud/Smoke Noun behind a pixel brick wall) alongside whole Noun character SVGs from the OSFD landing-page kit. Follows the strict whole-Noun creative rule—never isolated noggles.",
       historicalNote:
-        "Archival creative included a historical '1 ETH' label; omitted here as it is not a current price and no minting or purchase flow exists.",
+        "Uses real whole CC0 Nouns from the archival OSFD Presentation & Landing Pages kit. Any historical 1 ETH reference is omitted; current affiliation and governance remain open questions.",
       openQuestions: [
         {
           topic: "Mission",
